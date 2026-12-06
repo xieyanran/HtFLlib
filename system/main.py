@@ -324,7 +324,8 @@ def run(args):
 
     print("All done!")
 
-    reporter.report()
+    if args.device == "cuda":
+        reporter.report()
 
 
 if __name__ == "__main__":
@@ -335,7 +336,7 @@ if __name__ == "__main__":
     parser.add_argument('-go', "--goal", type=str, default="test", 
                         help="The goal for this experiment")
     parser.add_argument('-dev', "--device", type=str, default="cuda",
-                        choices=["cpu", "cuda"])
+                        choices=["cpu", "cuda", "mps"])
     parser.add_argument('-did', "--device_id", type=str, default="0")
     parser.add_argument('-data', "--dataset", type=str, default="MNIST")
     parser.add_argument('-ncl', "--num_classes", type=int, default=10)
